@@ -52,7 +52,7 @@ export const defaultSiteCms: SiteCmsData = {
       es: 'Weirsdale y Ocala, FL · Condados Marion, Lake y Sumter',
     },
     logoUrl: '/assets/aistudio/Central_Florida_Land_Clearing_Logo_46f9338d.png',
-    heroImageUrl: '/assets/cflc/showcase-03.jpg',
+    heroImageUrl: 'https://files.leadconnectorhq.com/file/6afb4efb77a01e462231f56f/after-showcase-03.jpg',
     assistantAvatarUrl: '/assets/aistudio/Sarah_ad20b330.jpg',
     contractorToolPin: '1234',
   },
@@ -499,7 +499,7 @@ export const defaultSiteCms: SiteCmsData = {
   workPhotos: [
     {
       id: 'cflc-showcase-03',
-      url: '/assets/cflc/showcase-03.jpg',
+      url: 'https://files.leadconnectorhq.com/file/6afb4efb77a01e462231f56f/after-showcase-03.jpg',
       titleEn: 'John Deere 331G & Fecon Forestry Mulching',
       titleEs: 'Triturado Forestal con John Deere 331G y Fecon',
       locationEn: 'Weirsdale, FL',
@@ -511,7 +511,7 @@ export const defaultSiteCms: SiteCmsData = {
     },
     {
       id: 'cflc-fecon-head',
-      url: '/assets/cflc/fecon-head.jpg',
+      url: 'https://files.leadconnectorhq.com/file/6afb4e41fdf6b54fd7755da7/2024-03-13-fecon-head-closeup.jpg',
       titleEn: 'Saw Palmetto & Understory Mulching',
       titleEs: 'Triturado de Palma Enana y Maleza',
       locationEn: 'Ocala, FL',
@@ -523,7 +523,7 @@ export const defaultSiteCms: SiteCmsData = {
     },
     {
       id: 'cflc-showcase-05',
-      url: '/assets/cflc/showcase-05.jpg',
+      url: 'https://files.leadconnectorhq.com/file/6afb50eda30b968e3fcf5f70/after-showcase-05.jpg',
       titleEn: 'Grapple Cleanup & Oak Canopy Preservation',
       titleEs: 'Limpieza con Pinza Bajo Robles Maduros',
       locationEn: 'The Villages, FL',
@@ -535,7 +535,7 @@ export const defaultSiteCms: SiteCmsData = {
     },
     {
       id: 'cflc-showcase-02',
-      url: '/assets/cflc/showcase-02.jpg',
+      url: 'https://files.leadconnectorhq.com/file/6afb4a3bfdf6b54fd774c37c/after-showcase-02.jpg',
       titleEn: 'Pine Stand Underbrush Clearing',
       titleEs: 'Desmonte en Terreno de Pinos',
       locationEn: 'Belleview, FL',
@@ -547,7 +547,7 @@ export const defaultSiteCms: SiteCmsData = {
     },
     {
       id: 'cflc-roadside-after',
-      url: '/assets/cflc/roadside-after-wide.jpg',
+      url: 'https://files.leadconnectorhq.com/file/6afbb16b7c3b573a62935a93/sent-2026-11-16-after-roadside-lot-wide.jpg',
       titleEn: 'Residential Building Lot Opened',
       titleEs: 'Lote Residencial Listo Para Construir',
       locationEn: 'Leesburg, FL',
@@ -559,7 +559,7 @@ export const defaultSiteCms: SiteCmsData = {
     },
     {
       id: 'cflc-showcase-01',
-      url: '/assets/cflc/showcase-01.jpg',
+      url: 'https://files.leadconnectorhq.com/file/6afb4997fdf6b54fd774adc1/after-showcase-01.jpg',
       titleEn: 'Utility Corridor & Acreage Reclamation',
       titleEs: 'Recuperación de Parcela y Frente de Calle',
       locationEn: 'Summerfield, FL',

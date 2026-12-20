@@ -12,7 +12,8 @@ export function resolveAssetUrl(url: string | undefined | null): string {
     return trimmed;
   }
 
-  const base = import.meta.env.BASE_URL || './';
+  const base =
+    (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
   const cleanPath = trimmed.replace(/^\/+/, '');
 
   if (base === './' || base === '.') {

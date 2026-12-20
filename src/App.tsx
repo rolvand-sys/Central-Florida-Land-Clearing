@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
 import { CmsProvider, useCms } from './context/CmsContext';
 import { Header } from './components/Header';
@@ -9,13 +9,25 @@ import { ServicesSection } from './components/ServicesSection';
 import { WorkGallery } from './components/WorkGallery';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
-import { ContractorQuoteModal } from './components/ContractorQuoteModal';
-import { OwnerDashboardModal } from './components/OwnerDashboardModal';
-import { ProposalData, ProposalDocument } from './components/ProposalDocument';
-import { AiReceptionistWidget } from './components/AiReceptionistWidget';
+import type { ProposalData } from './components/ProposalDocument';
 import { CallDispatchModal } from './components/CallDispatchModal';
-import { AdminCmsDashboard } from './components/AdminCmsDashboard';
 import { CallProvider } from './context/CallContext';
+
+const AdminCmsDashboard = lazy(() =>
+  import('./components/AdminCmsDashboard').then((m) => ({ default: m.AdminCmsDashboard }))
+);
+const OwnerDashboardModal = lazy(() =>
+  import('./components/OwnerDashboardModal').then((m) => ({ default: m.OwnerDashboardModal }))
+);
+const ContractorQuoteModal = lazy(() =>
+  import('./components/ContractorQuoteModal').then((m) => ({ default: m.ContractorQuoteModal }))
+);
+const ProposalDocument = lazy(() =>
+  import('./components/ProposalDocument').then((m) => ({ default: m.ProposalDocument }))
+);
+const AiReceptionistWidget = lazy(() =>
+  import('./components/AiReceptionistWidget').then((m) => ({ default: m.AiReceptionistWidget }))
+);
 
 function createInitialProposalData(brandMonogram: string): ProposalData {
   const now = new Date();
@@ -109,7 +121,11 @@ function AppContent() {
   }, [isAdminRoute, cms.business.businessName, cms.business.primaryKeyword.en, cms.business.shortName]);
 
   if (isAdminRoute) {
-    return <AdminCmsDashboard onNavigatePublic={() => navigateTo('/')} />;
+    return (
+      <Suspense fallback={null}>
+        <AdminCmsDashboard onNavigatePublic={() => navigateTo('/')} />
+      </Suspense>
+    );
   }
 
   return (
@@ -134,26 +150,34 @@ function AppContent() {
           onNavigateAdmin={() => navigateTo('/admin')}
         />
 
-        <ContractorQuoteModal
-          isOpen={contractorToolOpen}
-          onClose={() => setContractorToolOpen(false)}
-          proposalData={proposalData}
-          onChangeProposalData={setProposalData}
-        />
+        <Suspense fallback={null}>
+          {contractorToolOpen && (
+            <ContractorQuoteModal
+              isOpen={contractorToolOpen}
+              onClose={() => setContractorToolOpen(false)}
+              proposalData={proposalData}
+              onChangeProposalData={setProposalData}
+            />
+          )}
 
-        <OwnerDashboardModal
-          isOpen={ownerDashboardOpen}
-          onClose={() => setOwnerDashboardOpen(false)}
-        />
+          {ownerDashboardOpen && (
+            <OwnerDashboardModal
+              isOpen={ownerDashboardOpen}
+              onClose={() => setOwnerDashboardOpen(false)}
+            />
+          )}
 
-        <AiReceptionistWidget />
+          <AiReceptionistWidget />
+        </Suspense>
         <CallDispatchModal />
       </div>
 
       {/* Dedicated Single-Page Print Target for Contractor PDF Export */}
       {contractorToolOpen && (
         <div className="hidden print:block bg-white">
-          <ProposalDocument data={proposalData} />
+          <Suspense fallback={null}>
+            <ProposalDocument data={proposalData} />
+          </Suspense>
         </div>
       )}
     </>

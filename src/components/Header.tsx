@@ -37,6 +37,14 @@ export function Header() {
               src={resolveAssetUrl(biz.logoUrl)}
               alt={biz.businessName}
               referrerPolicy="no-referrer"
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (!img.dataset.fallbackApplied) {
+                  img.dataset.fallbackApplied = '1';
+                  img.src =
+                    'https://files.leadconnectorhq.com/file/6b00ebba306ac237513c1ef6/cflc-logo-standout-transparent.png';
+                }
+              }}
               className="h-12 sm:h-16 w-auto max-w-[180px] object-contain shrink-0 drop-shadow-sm"
             />
           ) : (
